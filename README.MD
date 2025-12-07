@@ -6,7 +6,8 @@
 - Instalar o composer:
 
 ```
-sudo yum install composer
+sudo apt update
+sudo apt install apache2 composer -y
 ```
 
 - Criar diretório /var/www/html/server
