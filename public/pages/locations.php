@@ -23,7 +23,9 @@ $locations = $collection->find()->toArray();
 
     <h1>Locations</h1>
     <p>Lista de locais cadastrados no sistema.</p>
-
+    <a href="dashboard.php" class="btn btn-back">
+        ⬅ Voltar
+    </a>
     <div class="search-box">
         <input type="text" id="search" placeholder="Pesquisar location...">
     </div>

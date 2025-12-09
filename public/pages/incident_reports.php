@@ -55,7 +55,9 @@ $laneRef = $leituras[0]["metadata"]["lane_ref"] ?? "";
 <div class="container">
 
     <h2>Incident Reports – Dispositivo <?php echo htmlspecialchars($deviceId); ?></h2>
-
+    <a href="devices.php?lane_id=<?php echo urlencode($laneRef); ?>" class="btn btn-back">
+        ⬅ Voltar
+    </a>
     <?php if (empty($leituras)): ?>
         <p>Nenhuma leitura encontrada.</p>
     <?php else: ?>
@@ -90,7 +92,11 @@ $laneRef = $leituras[0]["metadata"]["lane_ref"] ?? "";
     ?>
 
     <tr class="<?php echo $rowClass; ?>">
-        <td><?php echo $l["timestamp"]; ?></td>
+        <td><?php
+        $d = new DateTime($l["timestamp"]);
+        $d->setTimezone(new DateTimeZone("America/Sao_Paulo"));
+        echo $d->format("d/m/Y H:i:s");
+    ?></td>
         <td><?php echo $l["incident_type"]; ?></td>
         <td><?php echo $l["image_url"]; ?></td>
         <td><?php echo $l["status"]; ?></td>
@@ -102,8 +108,6 @@ $laneRef = $leituras[0]["metadata"]["lane_ref"] ?? "";
 
 
     </table>
-
-    <!-- PAGINACAO -->
     <div class="pagination">
 
         <?php if ($page > 1): ?>
@@ -129,10 +133,6 @@ $laneRef = $leituras[0]["metadata"]["lane_ref"] ?? "";
     <?php endif; ?>
 
     <br>
-    <a href="devices.php?lane_id=<?php echo urlencode($laneRef); ?>" class="btn btn-back">
-        ⬅ Voltar
-    </a>
-
 </div>
 
 <style>

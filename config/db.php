@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../vendor/autoload.php';
 
-$mongoHost = "mongodb+srv://api_user:mestrado_api_user@cluster0.drkxjcd.mongodb.net/?appName=Cluster0";
+$mongoHost = "";
 $mongoDatabase = "iot_monitoring";
 
 $mongoUserCollection     = "users";

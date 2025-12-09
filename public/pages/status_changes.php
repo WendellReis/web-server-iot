@@ -51,7 +51,9 @@ $laneRef = $leituras[0]["metadata"]["lane_ref"] ?? "";
 <div class="container">
 
     <h2>Status Change – Dispositivo <?php echo htmlspecialchars($deviceId); ?></h2>
-
+    <a href="devices.php?lane_id=<?php echo urlencode($laneRef); ?>" class="btn btn-back">
+        ⬅ Voltar
+    </a>
     <?php if (empty($leituras)): ?>
         <p>Nenhuma leitura encontrada.</p>
     <?php else: ?>
@@ -71,7 +73,11 @@ $laneRef = $leituras[0]["metadata"]["lane_ref"] ?? "";
 
             <?php foreach ($leituras as $l): ?>
                 <tr>
-                    <td><?php echo $l["timestamp"]; ?></td>
+                    <td><?php
+                    $d = new DateTime($l["timestamp"]);
+                    $d->setTimezone(new DateTimeZone("America/Sao_Paulo"));
+                    echo $d->format("d/m/Y H:i:s");
+                ?></td>
                     <td><?php echo $l["current_state"]; ?></td>
                     <td><?php echo $l["phase_duration_s"]; ?></td>
                     <td><?php echo $l["phase_id"]; ?></td>
@@ -83,7 +89,6 @@ $laneRef = $leituras[0]["metadata"]["lane_ref"] ?? "";
         </tbody>
     </table>
 
-    <!-- PAGINAÇÃO -->
     <div class="pagination">
         <?php if ($page > 1): ?>
             <a class="page-btn" href="?device_id=<?php echo urlencode($deviceId); ?>&page=<?php echo $page - 1; ?>">⬅ Anterior</a>
@@ -99,10 +104,6 @@ $laneRef = $leituras[0]["metadata"]["lane_ref"] ?? "";
     <?php endif; ?>
 
     <br>
-    <a href="devices.php?lane_id=<?php echo urlencode($laneRef); ?>" class="btn btn-back">
-        ⬅ Voltar
-    </a>
-
 </div>
 
 <style>
